@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Name: Bailey Sipes
+         Date: June 29, 2026
+         Assignment: activity_jquery -->
+
+    <meta charset="UTF-8">
+    <title>Common Uses of jQuery</title>
+
+    <!-- Local jQuery file -->
+    <script src="jquery-3.7.1.min.js"></script>
+
+    <!-- Fallback CDN if local jQuery fails -->
+    <script>
+        window.jQuery || document.write('<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>');
+    </script>
+
+    <!-- jQuery Validation Plugin -->
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, textarea {
+            display: block;
+            width: 300px;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Common Uses of jQuery</h1>
+
+    <p id="summary">
+        jQuery is commonly used to make JavaScript easier to write. It helps developers select HTML elements,
+        change page content and styles, handle user events like clicks, create simple animations, and work
+        with forms. jQuery also supports plugins, such as the jQuery Validation plugin, which can make form
+        checking easier.
+    </p>
+
+    <p>
+        jQuery source:
+        <a href="https://jquery.com/" target="_blank">jQuery Website</a>
+    </p>
+
+    <p>
+        jQuery Validation Plugin:
+        <a href="https://jqueryvalidation.org/" target="_blank">Validation Plugin Website</a>
+    </p>
+
+    <form id="contactForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        $(document).ready(function () {
+
+            $("#summary").css("color", "blue");
+
+            $("#contactForm").validate({
+                messages: {
+                    name: "Please enter your name.",
+                    email: "Please enter a valid email address.",
+                    message: "Please enter a message."
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
